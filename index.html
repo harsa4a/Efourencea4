@@ -4,11 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Elevate Four — Kelas Unggulan</title>
-  <meta name="description" content="Website resmi kelas XI-4 Efourencea — Kelas Unggulan 2025/2026. Berisi profil anggota, jadwal pelajaran, galeri, dan pengumuman kelas." />
-  <meta property="og:title" content="Efourencea — Kelas Unggulan XI-4" />
-  <meta property="og:description" content="Website resmi kelas XI-4 Efourencea 2025/2026." />
+  <meta name="description" content="Website resmi kelas XII-4 Efourencea Kelas Unggulan 2026/2027. Berisi profil anggota, jadwal pelajaran, galeri, dan pengumuman kelas." />
+  <meta property="og:title" content="Efourencea  Kelas Unggulan XII-4" />
+  <meta property="og:description" content="Website resmi kelas XII-4 Efourencea 2026/2027." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#c9a84c" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:locale" content="id_ID" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;1,9..40,300&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -20,9 +24,11 @@
       --gold2:   #e8c96a;
       --rust:    #b84a2f;
       --sage:    #4a6741;
-      --muted:   #7a7060;
+      --muted:   #63594a;
       --card-bg: #ffffff;
       --border:  #ddd8cc;
+      --night:   #14120a;
+      --paper:   #f5f0e8;
     }
  
     html { scroll-behavior: smooth; }
@@ -32,9 +38,25 @@
       background: var(--cream);
       color: var(--ink);
       overflow-x: hidden;
-      cursor: pointer;
     }
+    /* cursor:none cascades to all descendants via inheritance when active */
+    body.custom-cursor-active { cursor: none; }
  
+    /* ── Skip link (accessibility) ── */
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 1000;
+      background: var(--ink); color: var(--cream);
+      padding: 14px 22px; font-size: .85rem; font-weight: 600;
+      letter-spacing: .04em; text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 16px; top: 16px;
+    }
+    #main-content:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--gold); outline-offset: 2px;
+    }
+
     /* ── Custom cursor ── */
     #cursor {
       position: fixed; top: 0; left: 0; z-index: 9999;
@@ -45,7 +67,9 @@
       transform: translate(-50%,-50%);
       transition: transform .15s ease, width .2s ease, height .2s ease, background .2s;
       mix-blend-mode: multiply;
+      display: none;
     }
+    body.custom-cursor-active #cursor { display: block; }
     #cursor.hovered { width: 36px; height: 36px; background: var(--rust); }
  
     /* ── Noise overlay ── */
@@ -57,7 +81,7 @@
     }
  
     /* ── NAV ── */
-    nav {
+    #navbar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       display: flex; align-items: center; justify-content: space-between;
       padding: 20px 48px;
@@ -66,7 +90,7 @@
       border-bottom: 1px solid var(--border);
       transition: padding .3s;
     }
-    nav.scrolled { padding: 12px 48px; }
+    #navbar.scrolled { padding: 12px 48px; }
     .nav-logo {
       font-family: 'Bebas Neue', sans-serif;
       font-size: 1.6rem; letter-spacing: .1em;
@@ -93,7 +117,7 @@
       border: none; padding: 10px 24px;
       font-family: 'DM Sans', sans-serif;
       font-size: .8rem; font-weight: 600; letter-spacing: .1em;
-      text-transform: uppercase; cursor: none;
+ text-transform: uppercase;
       transition: background .2s, transform .1s;
     }
     .nav-cta:hover { background: var(--rust); transform: translateY(-1px); }
@@ -293,7 +317,7 @@
       background: var(--gold);
       padding: 10px 18px;
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.2rem; letter-spacing: .1em; color: var(--ink);
+      font-size: 1.2rem; letter-spacing: .1em; color: var(--night);
     }
     .about-grid-lines {
       position: absolute; inset: 0;
@@ -325,7 +349,7 @@
     .members-section { background: var(--ink); }
     .members-section .section-label { color: var(--gold2); }
     .members-section .section-label::before { background: var(--gold2); }
-    .members-section .section-title { color: var(--cream); }
+    .members-section .section-title { color: var(--paper); }
     .members-section .section-title em { color: var(--muted); }
     .members-grid {
       display: grid;
@@ -338,7 +362,7 @@
       padding: 32px 24px;
       position: relative; overflow: hidden;
       transition: background .25s, transform .25s;
-      cursor: none;
+
     }
     .member-card:hover {
       background: rgba(201,168,76,.08);
@@ -370,7 +394,7 @@
     .member-name {
       font-family: 'Bebas Neue', sans-serif;
       font-size: 1.3rem; letter-spacing: .06em;
-      color: var(--cream); margin-bottom: 4px;
+      color: var(--paper); margin-bottom: 4px;
     }
     .member-role {
       font-size: .72rem; font-weight: 600; letter-spacing: .14em;
@@ -546,7 +570,7 @@
     }
     .footer-brand-name {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.4rem; letter-spacing: .08em; color: var(--cream);
+      font-size: 2.4rem; letter-spacing: .08em; color: var(--paper);
     }
     .footer-brand-name span { color: var(--gold); }
     .footer-tagline {
@@ -563,7 +587,7 @@
       font-size: .84rem; color: rgba(245,240,232,.45); text-decoration: none;
       transition: color .2s;
     }
-    .footer-links a:hover { color: var(--cream); }
+    .footer-links a:hover { color: var(--paper); }
     .footer-bottom {
       display: flex; align-items: center; justify-content: space-between;
       padding-top: 28px;
@@ -603,8 +627,14 @@
  
     /* ── RESPONSIVE ── */
     @media (max-width: 1024px) {
-      nav { padding: 18px 28px; }
+      #navbar { padding: 18px 28px; }
       .nav-links { display: none; }
+      .nav-links.mobile-open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 70px; left: 0; right: 0;
+        background: var(--cream); padding: 24px 28px; gap: 20px;
+        border-bottom: 1px solid var(--border); z-index: 99;
+      }
       .hamburger { display: flex; }
       .section-pad { padding: 72px 28px; }
       .hero { grid-template-columns: 1fr; }
@@ -633,33 +663,479 @@
       #cursor { display: none; }
       .nav-cta, .btn-primary, .btn-ghost, .tab-btn, .hamburger { cursor: pointer; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      #cursor { display: none; }
+      body { cursor: auto; }
+      .f-card, .marquee-track, .reveal { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* ── PROGRESS BAR ── */
+    #progressBar {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--rust));
+      width: 0%; z-index: 200; transition: width .12s ease-out;
+    }
+
+    /* ── THEME TOGGLE ── */
+    .theme-toggle {
+      background: none; border: 1px solid var(--border);
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+ font-size: 1rem; margin-left: 20px; flex: none;
+      transition: border-color .2s, transform .4s, background .2s;
+    }
+    .theme-toggle:hover { border-color: var(--gold); transform: rotate(25deg); }
+    .theme-toggle.spin { animation: themeSpin .5s ease; }
+    @keyframes themeSpin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+    /* ── TRANSISI TEMA (hanya aktif sesaat saat toggle, bukan permanen di semua elemen) ── */
+    html.theme-transition,
+    html.theme-transition *,
+    html.theme-transition *::before,
+    html.theme-transition *::after {
+      transition: background-color .45s ease, color .45s ease,
+                   border-color .45s ease, fill .45s ease,
+                   box-shadow .45s ease;
+    }
+
+    /* ── Animasi lingkaran membesar via View Transition API (browser modern) ── */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-old(root) { z-index: 1; }
+    ::view-transition-new(root) { z-index: 2; }
+
+    /* ── DARK MODE ── */
+    body.dark {
+      --ink: #f2ede3;
+      --cream: #121009;
+      --card-bg: #1c1810;
+      --border: #332c1e;
+      --muted: #a99d84;
+    }
+    body.dark .hero-visual { background: linear-gradient(135deg,#000 0%,#1a1408 100%); }
+    body.dark .about-img-fill { background: linear-gradient(160deg,#1a1408 0%,#000 100%); }
+    body.dark .gallery-section { background:#0e0c07; }
+    body.dark .mood-section { background:#0e0c07; }
+    body.dark .mood-btn { background: var(--card-bg); }
+    body.dark #navbar { background: rgba(18,16,9,.85); }
+    body.dark .value-item { background: rgba(255,255,255,.02); }
+    body.dark .members-section { background: var(--night); }
+    body.dark footer { background: var(--night); }
+    body.dark .badge-core, body.dark .tag-akademik { background: rgba(74,103,65,.28); color: #9fd188; }
+    body.dark .badge-lab, body.dark .tag-penting { background: rgba(184,74,47,.24); color: #ff9c7d; }
+    body.dark .badge-extra, body.dark .tag-kegiatan { background: rgba(201,168,76,.24); color: var(--gold2); }
+    body.dark .announce-card:hover { box-shadow: 8px 8px 0 var(--gold2); }
+    body.dark .sched-row:hover { background: rgba(201,168,76,.08); }
+
+    /* ── BACK TO TOP ── */
+    .back-to-top {
+      position: fixed; bottom: 28px; right: 28px; z-index: 150;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--ink); color: var(--cream);
+ border: none; font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transform: translateY(10px);
+      transition: opacity .3s, transform .3s, background .2s;
+    }
+    .back-to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+    .back-to-top:hover { background: var(--rust); }
+
+    /* ── CONFETTI BUTTON ── */
+    .btn-confetti {
+      background: none; border: 2px dashed var(--gold);
+      color: var(--ink); padding: 15px 28px;
+      font-family: 'DM Sans', sans-serif; font-size: .8rem; font-weight: 600;
+ letter-spacing: .1em; text-transform: uppercase;
+      transition: background .2s, transform .15s; margin-top: 20px;
+    }
+    .btn-confetti:hover { background: rgba(201,168,76,.1); transform: translateY(-2px) rotate(-1deg); }
+    .confetti-piece {
+      position: fixed; top: -20px; z-index: 300; pointer-events: none;
+      border-radius: 2px; animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      to { transform: translateY(110vh) rotate(560deg); opacity: .3; }
+    }
+
+    /* ── MEMBER TOOLBAR ── */
+    .member-toolbar {
+      display: flex; flex-wrap: wrap; gap: 18px; align-items: center;
+      justify-content: space-between; margin-top: 44px;
+    }
+    .member-search {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.15);
+      padding: 12px 18px; color: var(--paper); font-family: 'DM Sans', sans-serif;
+      font-size: .85rem; width: 260px; outline: none; transition: border-color .2s;
+      cursor: auto;
+    }
+    .member-search::placeholder { color: rgba(245,240,232,.35); }
+    .member-search:focus { border-color: var(--gold); }
+    .member-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      background: none; border: 1px solid rgba(255,255,255,.15); color: rgba(245,240,232,.6);
+      padding: 8px 18px; font-size: .7rem; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; cursor: pointer; transition: all .2s; font-family: 'DM Sans', sans-serif;
+    }
+    .chip.active, .chip:hover { background: var(--gold); border-color: var(--gold); color: var(--night); }
+    .member-count {
+      font-size: .74rem; color: rgba(245,240,232,.4); letter-spacing: .05em;
+      margin-top: 18px;
+    }
+    .member-card.hidden { display: none; }
+    .member-card { cursor: pointer; }
+    .no-results {
+      grid-column: 1/-1; text-align: center; padding: 60px 20px;
+      color: rgba(245,240,232,.4); font-size: .9rem; display: none;
+    }
+    .no-results.show { display: block; }
+
+    /* ── MODAL SHARED ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(13,13,13,.72); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity .3s; padding: 24px;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+    .modal-box {
+      background: var(--card-bg); max-width: 420px; width: 100%;
+      padding: 44px 40px; position: relative; text-align: center;
+      transform: scale(.92) translateY(12px); transition: transform .35s cubic-bezier(.2,.9,.3,1.2);
+      border-top: 4px solid var(--gold);
+    }
+    .modal-overlay.open .modal-box { transform: none; }
+    .modal-close {
+      position: absolute; top: 14px; right: 16px;
+      background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted);
+      line-height: 1;
+    }
+    .modal-avatar {
+      width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif; font-size: 2.3rem; color: #fff;
+    }
+    .modal-name { font-family:'Bebas Neue',sans-serif; font-size: 1.9rem; letter-spacing:.05em; color: var(--ink); }
+    .modal-role {
+      font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--gold); margin: 8px 0 18px;
+    }
+    .modal-quote { font-family:'Playfair Display',serif; font-style: italic; color: var(--muted); font-size: .95rem; line-height: 1.65; }
+    .modal-num { margin-top: 22px; font-size: .68rem; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; }
+
+    /* ── GALLERY LIGHTBOX ── */
+    .g-cell { cursor: pointer; }
+    .lightbox-box {
+      background: var(--night); max-width: 520px; width: 100%; padding: 64px 40px;
+      text-align: center; transform: scale(.92); transition: transform .35s cubic-bezier(.2,.9,.3,1.2);
+      border-top: 4px solid var(--gold); position: relative;
+    }
+    .modal-overlay.open .lightbox-box { transform: none; }
+    .lightbox-icon { font-size: 4rem; margin-bottom: 20px; }
+    .lightbox-title { font-family:'Bebas Neue',sans-serif; font-size: 2.2rem; color: var(--paper); letter-spacing: .06em; }
+    .lightbox-note { color: rgba(245,240,232,.5); margin-top: 14px; font-size: .9rem; line-height: 1.7; }
+    .lightbox-close {
+      position: absolute; top: 16px; right: 18px;
+      background: none; border: none; font-size: 1.4rem; cursor: pointer; color: rgba(245,240,232,.5);
+    }
+
+    /* ── LIKE BUTTON ── */
+    .like-btn {
+      border: 1px solid var(--border); background: none; cursor: pointer;
+      padding: 7px 14px; font-size: .74rem; font-weight: 600; color: var(--muted);
+      display: inline-flex; align-items: center; gap: 6px; transition: all .2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .like-btn:hover, .like-btn.liked { border-color: var(--rust); color: var(--rust); background: rgba(184,74,47,.06); }
+    .like-btn.liked .like-heart { transform: scale(1.3); }
+    .like-heart { transition: transform .2s; display:inline-block; }
+
+    /* ── COMMENT BUTTON & PANEL ── */
+    .comment-toggle-btn {
+      border: 1px solid var(--border); background: none; cursor: pointer;
+      padding: 7px 14px; font-size: .74rem; font-weight: 600; color: var(--muted);
+      display: inline-flex; align-items: center; gap: 6px; transition: all .2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .comment-toggle-btn:hover, .comment-toggle-btn.open {
+      border-color: var(--gold); color: #8a6a10; background: rgba(201,168,76,.1);
+    }
+    .comment-panel {
+      max-height: 0; overflow: hidden; opacity: 0;
+      transition: max-height .35s ease, opacity .3s ease, margin-top .35s ease;
+      margin-top: 0;
+    }
+    .comment-panel.open { max-height: 640px; opacity: 1; margin-top: 18px; }
+    .comment-list {
+      display: flex; flex-direction: column; gap: 10px;
+      padding-top: 16px; border-top: 1px solid var(--border);
+      max-height: 220px; overflow-y: auto;
+    }
+    .comment-item {
+      font-size: .8rem; line-height: 1.55; color: var(--ink);
+      background: rgba(0,0,0,.025); padding: 10px 12px;
+      border-left: 2px solid var(--gold);
+      word-break: break-word;
+    }
+    .comment-item-name { font-weight: 700; margin-right: 6px; }
+    .comment-item-text { color: var(--muted); }
+    .comment-item-time {
+      display: block; margin-top: 4px;
+      font-size: .64rem; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--muted); opacity: .8;
+    }
+    .comment-empty { font-size: .78rem; color: var(--muted); font-style: italic; padding: 2px 0 4px; }
+    .comment-form { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .comment-form input, .comment-form textarea {
+      border: 1px solid var(--border); background: var(--card-bg);
+      padding: 9px 12px; font-family: 'DM Sans', sans-serif; font-size: .8rem;
+      color: var(--ink); resize: vertical; cursor: auto;
+    }
+    .comment-form input:focus, .comment-form textarea:focus { outline: none; border-color: var(--gold); }
+    .comment-submit {
+      align-self: flex-end; background: var(--ink); color: var(--cream); border: none;
+      padding: 9px 22px; font-size: .72rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; cursor: pointer; transition: background .2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .comment-submit:hover { background: var(--rust); }
+    body.dark .comment-item { background: rgba(255,255,255,.035); }
+    body.dark .comment-form input, body.dark .comment-form textarea {
+      background: rgba(255,255,255,.04); color: var(--paper); border-color: rgba(255,255,255,.12);
+    }
+
+    /* ── MOOD POLL ── */
+    .mood-section { background: #f0ebe0; }
+    .mood-grid { display:flex; gap: 14px; margin-top: 40px; flex-wrap: wrap; }
+    .mood-btn {
+      flex: 1; min-width: 130px; background: var(--card-bg); border: 1px solid var(--border);
+      padding: 26px 12px; text-align: center; cursor: pointer; transition: all .2s;
+    }
+    .mood-btn:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .mood-btn:disabled { cursor: default; }
+    .mood-btn:disabled:hover { transform: none; border-color: var(--border); }
+    .mood-btn.picked { border-color: var(--gold); background: rgba(201,168,76,.08); }
+    .mood-btn.picked .mood-label { color: var(--ink); }
+    .mood-emoji { font-size: 2.3rem; display:block; margin-bottom: 10px; }
+    .mood-label { font-size: .75rem; font-weight: 600; letter-spacing:.06em; text-transform: uppercase; color: var(--muted); }
+    .mood-bar-track { height: 6px; background: var(--border); margin-top: 16px; overflow: hidden; }
+    .mood-bar-fill { height: 100%; background: linear-gradient(90deg,var(--gold),var(--rust)); width: 0%; transition: width .6s ease; }
+    .mood-pct { font-size: .68rem; color: var(--muted); margin-top: 8px; }
+    .mood-total { margin-top: 24px; font-size: .8rem; color: var(--muted); text-align:center; }
+
+    @media (max-width: 600px) {
+      .member-toolbar { flex-direction: column; align-items: stretch; }
+      .member-search { width: 100%; }
+      .mood-grid { flex-direction: column; }
+    }
+
+    /* ── PRELOADER ── */
+    #preloader {
+      position: fixed; inset: 0; z-index: 9998;
+      background: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 18px;
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+    #preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    .preloader-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      letter-spacing: .12em; color: var(--paper);
+      overflow: hidden; white-space: nowrap;
+      border-right: 3px solid var(--gold);
+      width: 0;
+      animation: typeIn 1.1s steps(11) forwards .15s, blinkCaret .8s step-end infinite;
+    }
+    @keyframes typeIn { to { width: 11ch; } }
+    @keyframes blinkCaret { 50% { border-color: transparent; } }
+    .preloader-bar {
+      width: 180px; height: 2px; background: rgba(255,255,255,.12); overflow: hidden;
+    }
+    .preloader-bar::after {
+      content: ''; display: block; height: 100%; width: 40%;
+      background: linear-gradient(90deg, var(--gold), var(--rust));
+      animation: preloaderSlide 1.3s ease-in-out infinite;
+    }
+    @keyframes preloaderSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(350%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #preloader { display: none; }
+    }
+
+    /* ── SECTION DOT NAV ── */
+    .dot-nav {
+      position: fixed; right: 22px; top: 50%; transform: translateY(-50%);
+      z-index: 140; display: flex; flex-direction: column; gap: 14px;
+    }
+    .dot-nav a {
+      width: 10px; height: 10px; border-radius: 50%;
+      border: 1.5px solid var(--muted); background: transparent;
+      display: block; position: relative; transition: background .25s, border-color .25s, transform .25s;
+    }
+    .dot-nav a::before {
+      content: attr(data-label);
+      position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
+      font-size: .68rem; font-weight: 600; letter-spacing: .06em;
+      color: var(--ink); background: var(--card-bg);
+      padding: 4px 10px; border: 1px solid var(--border);
+      white-space: nowrap; opacity: 0; pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .dot-nav a:hover::before { opacity: 1; transform: translateY(-50%) translateX(-4px); }
+    .dot-nav a:hover { transform: scale(1.3); border-color: var(--gold); }
+    .dot-nav a.active { background: var(--gold); border-color: var(--gold); transform: scale(1.25); }
+    @media (max-width: 1024px) { .dot-nav { display: none; } }
+
+    /* ── SCROLL INDICATOR (HERO) ── */
+    .scroll-indicator {
+      position: absolute; bottom: 36px; left: 80px; z-index: 3;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      cursor: pointer; background: none; border: none;
+    }
+    .scroll-indicator span {
+      font-size: .62rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .scroll-indicator .arrow {
+      width: 18px; height: 18px; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+      transform: rotate(45deg); animation: arrowBounce 1.8s ease-in-out infinite;
+    }
+    @keyframes arrowBounce {
+      0%,100% { transform: rotate(45deg) translate(0,0); opacity: .5; }
+      50%     { transform: rotate(45deg) translate(5px,5px); opacity: 1; }
+    }
+    @media (max-width: 1024px) { .scroll-indicator { left: 28px; bottom: 20px; } }
+
+    /* ── TILT (member cards & gallery cells) ── */
+    .member-card, .g-cell { transform-style: preserve-3d; will-change: transform; }
+    .g-cell { transition: transform .25s ease, box-shadow .25s ease; }
+
+    /* ── RIPPLE ── */
+    .ripple-el { position: relative; overflow: hidden; }
+    .ripple-dot {
+      position: absolute; border-radius: 50%; pointer-events: none;
+      background: rgba(255,255,255,.55); transform: scale(0);
+      animation: rippleGrow .6s ease-out forwards;
+    }
+    body.dark .ripple-dot { background: rgba(201,168,76,.45); }
+    @keyframes rippleGrow { to { transform: scale(1); opacity: 0; } }
+
+    /* ── MAGNETIC BUTTON ── */
+    .btn-primary, .nav-cta { will-change: transform; }
+
+    /* ── REVEAL VARIANTS ── */
+    .reveal-left  { opacity: 0; transform: translateX(-40px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-left.visible { opacity: 1; transform: none; }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-right.visible { opacity: 1; transform: none; }
+    .reveal-scale { opacity: 0; transform: scale(.85); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.3,1.3); }
+    .reveal-scale.visible { opacity: 1; transform: none; }
+    .reveal-rotate { opacity: 0; transform: rotate(-4deg) translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.3,1.2); }
+    .reveal-rotate.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-left, .reveal-right, .reveal-scale, .reveal-rotate { transition: none !important; transform: none !important; opacity: 1 !important; }
+    }
+
+    /* ── FLOATING PARTICLES BACKGROUND ── */
+    #particles {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .particle {
+      position: absolute; bottom: -20px; border-radius: 50%;
+      background: var(--gold); opacity: .35;
+      animation: particleRise linear infinite;
+    }
+    @keyframes particleRise {
+      0%   { transform: translateY(0) translateX(0); opacity: 0; }
+      10%  { opacity: .4; }
+      90%  { opacity: .25; }
+      100% { transform: translateY(-108vh) translateX(var(--drift,20px)); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { #particles { display: none; } }
+
+    /* ── NAV LINK ACTIVE STATE ── */
+    .nav-links a.active { color: var(--ink); }
+    .nav-links a.active::after { width: 100%; }
+
+    /* ── MARQUEE HOVER ── */
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+
+    /* ── HERO PARALLAX LAYERS ── */
+    .hero-big-4, .floating-cards { transition: transform .15s ease-out; }
+
+    /* ── STAT POP ── */
+    .stat-num { display: inline-block; }
+    .hero-stats > div:hover .stat-num { animation: statPop .4s ease; }
+    @keyframes statPop { 50% { transform: scale(1.12); color: var(--gold); } }
+
+    /* ── VALUE ITEM ICON WOBBLE ── */
+    .value-item:hover .value-icon { animation: wobble .5s ease; }
+    @keyframes wobble {
+      0%,100% { transform: rotate(0); }
+      25%     { transform: rotate(-12deg) scale(1.15); }
+      75%     { transform: rotate(12deg) scale(1.15); }
+    }
+
+    /* ── CHIP / TAB PRESS ── */
+    .chip:active, .tab-btn:active, .mood-btn:active { transform: scale(.94); }
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Langsung ke konten utama</a>
+
+<!-- Preloader -->
+<div id="preloader" aria-hidden="true">
+  <div class="preloader-text">EFOURENCEA</div>
+  <div class="preloader-bar"></div>
+</div>
+
+<!-- Floating background particles -->
+<div id="particles" aria-hidden="true"></div>
+
+<!-- Section dot navigation -->
+<nav class="dot-nav" id="dotNav" aria-label="Navigasi cepat bagian">
+  <a href="#main-content" data-label="Beranda" data-target="main-content" aria-label="Ke Beranda"></a>
+  <a href="#about" data-label="Tentang" data-target="about" aria-label="Ke Tentang"></a>
+  <a href="#members" data-label="Anggota" data-target="members" aria-label="Ke Anggota"></a>
+  <a href="#schedule" data-label="Jadwal" data-target="schedule" aria-label="Ke Jadwal"></a>
+  <a href="#gallery" data-label="Galeri" data-target="gallery" aria-label="Ke Galeri"></a>
+  <a href="#announce" data-label="Pengumuman" data-target="announce" aria-label="Ke Pengumuman"></a>
+</nav>
  
 <!-- Custom Cursor -->
 <div id="cursor"></div>
+<div id="progressBar"></div>
+<button class="back-to-top" id="backToTop" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
  
 <!-- NAV -->
 <nav id="navbar">
   <a class="nav-logo" href="#"><span>E</span>four <span>Encea</span></a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="navLinksList">
     <li><a href="#about">Tentang</a></li>
     <li><a href="#members">Anggota</a></li>
     <li><a href="#schedule">Jadwal</a></li>
     <li><a href="#gallery">Galeri</a></li>
     <li><a href="#announce">Pengumuman</a></li>
   </ul>
-  <button class="nav-cta" onclick="document.getElementById('announce').scrollIntoView({behavior:'smooth'})">Lihat Info</button>
-  <button class="hamburger" id="ham" aria-label="Menu">
+  <button class="nav-cta ripple-el" onclick="document.getElementById('announce').scrollIntoView({behavior:'smooth'})">Lihat Info</button>
+  <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema" aria-pressed="false" title="Ganti mode terang/gelap">🌙</button>
+  <button class="hamburger" id="ham" aria-label="Menu" aria-expanded="false" aria-controls="navLinksList">
     <span></span><span></span><span></span>
   </button>
 </nav>
  
 <!-- HERO -->
-<section class="hero">
+<section class="hero" id="main-content" tabindex="-1">
   <div class="hero-left reveal">
-    <div class="hero-eyebrow">Kelas Unggulan 2025 / 2026</div>
+    <div class="hero-eyebrow">Kelas Unggulan 2026 / 2027</div>
     <h1 class="hero-title">
       EFOUR<br>
       <span class="accent">ENCEA</span>
@@ -669,16 +1145,16 @@
       Jangan pernah biarkan kegagalan kemarin meredupkan langkahmu hari ini. Setiap rintangan yang kamu hadapi bukanlah tembok penghalang, melainkan batu loncatan menuju versi dirimu yang lebih kuat. Percayalah pada prosesnya, teruslah melangkah dengan penuh keyakinan, dan yakinkan dirimu bahwa kamu memiliki kemampuan luar biasa untuk mewujudkan setiap impianmu..
     </p>
     <div class="hero-actions">
-      <a href="#members" class="btn-primary">Kenali Kami</a>
+      <a href="#members" class="btn-primary ripple-el">Kenali Kami</a>
       <a href="#schedule" class="btn-ghost">Jadwal Pelajaran &rarr;</a>
     </div>
     <div class="hero-stats">
       <div>
-        <div class="stat-num">36<span></span></div>
+        <div class="stat-num"><span class="count-up" data-target="36">0</span></div>
         <div class="stat-label">Siswa Aktif</div>
       </div>
       <div>
-        <div class="stat-num">13<span>!</span></div>
+        <div class="stat-num"><span class="count-up" data-target="13">0</span><span></span></div>
         <div class="stat-label">Mata Pelajaran</div>
       </div>
       <div>
@@ -686,11 +1162,12 @@
         <div class="stat-label">one mind, four vision</div>
       </div>
     </div>
+    <button class="btn-confetti ripple-el" id="confettiBtn">🎉 Rayakan Efourencea</button>
   </div>
   <div class="hero-right">
-    <div class="hero-visual">
-      <div class="hero-big-4">4</div>
-      <div class="floating-cards">
+    <div class="hero-visual" id="heroVisual">
+      <div class="hero-big-4" id="heroBig4">4</div>
+      <div class="floating-cards" id="floatingCards">
         <div class="f-card">
           <div class="f-card-label">Peringkat Solid</div>
           <div class="f-card-val">#1 DUNIA</div>
@@ -706,6 +1183,10 @@
       </div>
     </div>
   </div>
+  <button class="scroll-indicator" id="scrollIndicator" aria-label="Gulir ke bawah">
+    <span>Scroll</span>
+    <div class="arrow"></div>
+  </button>
 </section>
  
 <!-- MARQUEE -->
@@ -728,18 +1209,18 @@
 <section id="about" class="section-pad">
   <div class="section-label reveal">Tentang Kelas</div>
   <div class="about-grid">
-    <div class="about-img-wrap reveal">
+    <div class="about-img-wrap reveal-left">
       <div class="about-img-fill">
         <div class="about-grid-lines"></div>
       </div>
       <div class="about-img-label">EFOURENCEA</div>
       <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;">
-        <span style="font-family:'Bebas Neue',sans-serif;font-size:7rem;color:rgba(201,168,76,.15);line-height:1;">XI-4</span>
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:7rem;color:rgba(201,168,76,.15);line-height:1;">XII-4</span>
       </div>
       <div class="about-img-deco"></div>
     </div>
-    <div class="about-text reveal">
-      <div class="section-title">Tentang<br><em>EFOURENCEA</em></div>
+    <div class="about-text reveal-right">
+      <h2 class="section-title">Tentang<br><em>EFOURENCEA</em></h2>
       <p style="margin-top:24px;">
         Efourencea adalah kelas yang berdiri di atas fondasi kebersamaan dan keunggulan akademik. Kami percaya bahwa setiap siswa memiliki potensi luar biasa yang dapat dikembangkan melalui lingkungan belajar yang positif dan suportif.
       </p>
@@ -747,20 +1228,20 @@
         Dengan semangat "Bersama Kita Unggul", kami terus mendorong satu sama lain untuk mencapai hasil terbaik — tidak hanya dalam nilai, tetapi juga dalam karakter dan kepribadian.
       </p>
       <div class="about-values">
-        <div class="value-item reveal">
-          <div class="value-icon">🎯</div>
+        <div class="value-item reveal-scale">
+          <div class="value-icon" aria-hidden="true">🎯</div>
           <div class="value-name">Fokus &amp; Disiplin</div>
         </div>
-        <div class="value-item reveal">
-          <div class="value-icon">🤝</div>
+        <div class="value-item reveal-scale">
+          <div class="value-icon" aria-hidden="true">🤝</div>
           <div class="value-name">Solidaritas</div>
         </div>
-        <div class="value-item reveal">
-          <div class="value-icon">🏆</div>
+        <div class="value-item reveal-scale">
+          <div class="value-icon" aria-hidden="true">🏆</div>
           <div class="value-name">Prestasi</div>
         </div>
-        <div class="value-item reveal">
-          <div class="value-icon">💡</div>
+        <div class="value-item reveal-scale">
+          <div class="value-icon" aria-hidden="true">💡</div>
           <div class="value-name">Inovasi</div>
         </div>
       </div>
@@ -771,8 +1252,18 @@
 <!-- MEMBERS -->
 <section id="members" class="members-section section-pad">
   <div class="section-label reveal">Anggota Kelas</div>
-  <div class="section-title reveal">FAMILY OF<br><em>EFOURENCEA</em></div>
+  <h2 class="section-title reveal">FAMILY OF<br><em>EFOURENCEA</em></h2>
+  <div class="member-toolbar reveal">
+    <input type="text" class="member-search" id="memberSearch" placeholder="Cari nama anggota…" />
+    <div class="member-chips" id="memberChips">
+      <button class="chip active" data-role="semua">Semua</button>
+      <button class="chip" data-role="pengurus">Pengurus</button>
+      <button class="chip" data-role="anggota">Anggota</button>
+    </div>
+  </div>
+  <div class="member-count" id="memberCount"></div>
   <div class="members-grid" id="membersGrid"></div>
+  <p class="no-results" id="noResults">Tidak ada anggota yang cocok dengan pencarianmu 🔍</p>
 </section>
  
 <!-- SCHEDULE -->
@@ -780,7 +1271,7 @@
   <div class="schedule-header">
     <div>
       <div class="section-label reveal">Jadwal Pelajaran</div>
-      <div class="section-title reveal">Agenda <em>Mingguan</em></div>
+      <h2 class="section-title reveal">Agenda <em>Mingguan</em></h2>
     </div>
     <div class="schedule-tabs" id="scheduleTabs">
       <button class="tab-btn active" data-day="senin">Senin</button>
@@ -796,20 +1287,54 @@
 <!-- GALLERY -->
 <section id="gallery" class="gallery-section section-pad">
   <div class="section-label reveal">Coming soon</div>
-  <div class="section-title reveal">Momen <em>Bersama</em></div>
-  <div class="gallery-grid">
-    <div class="g-cell"><div class="g-cell-fill"></div><div class="g-cell-overlay"></div><div class="g-icon">📸</div><div class="g-cell-label">Foto & moment</div></div>
-    <div class="g-cell"><div class="g-cell-fill"></div><div class="g-cell-overlay"></div><div class="g-icon">🏆</div><div class="g-cell-label">Juara Kelas</div></div>
-    <div class="g-cell"><div class="g-cell-fill"></div><div class="g-cell-overlay"></div><div class="g-icon">🎨</div><div class="g-cell-label">Dokumentasi Gitar</div></div>
-    <div class="g-cell"><div class="g-cell-fill"></div><div class="g-cell-overlay"></div><div class="g-icon">⚽</div><div class="g-cell-label">Class Meeting</div></div>
-    <div class="g-cell"><div class="g-cell-fill"></div><div class="g-cell-overlay"></div><div class="g-icon">🏊</div><div class="g-cell-label">Swimming Time</div></div>
+  <h2 class="section-title reveal">Momen <em>Bersama</em></h2>
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="g-cell reveal-rotate" data-title="Foto & Moment" data-icon="📸" data-note="Kumpulan potret spontan anak-anak Efourencea di sela jam pelajaran. Segera hadir, tunggu update dari admin!"><div class="g-cell-fill"></div><div class="g-cell-overlay"></div><div class="g-icon" aria-hidden="true">📸</div><div class="g-cell-label">Foto & moment</div></div>
+    <div class="g-cell reveal-rotate" data-title="Juara Kelas" data-icon="🏆" data-note="Dokumentasi prestasi dan penghargaan yang berhasil diraih kelas XII-4 sepanjang tahun ajaran."><div class="g-cell-fill"></div><div class="g-cell-overlay"></div><div class="g-icon" aria-hidden="true">🏆</div><div class="g-cell-label">Juara Kelas</div></div>
+    <div class="g-cell reveal-rotate" data-title="Dokumentasi Gitar" data-icon="🎨" data-note="Momen ekspresi seni dan kreativitas anggota kelas, dari musik sampai Ikarya visual."><div class="g-cell-fill"></div><div class="g-cell-overlay"></div><div class="g-icon" aria-hidden="true">🎨</div><div class="g-cell-label">Dokumentasi Gitar</div></div>
+    <div class="g-cell reveal-rotate" data-title="Class Meeting" data-icon="⚽" data-note="Keseruan pertandingan antar kelas — tempat solidaritas dan semangat juang diuji sekaligus dirayakan."><div class="g-cell-fill"></div><div class="g-cell-overlay"></div><div class="g-icon" aria-hidden="true">⚽</div><div class="g-cell-label">Class Meeting</div></div>
+    <div class="g-cell reveal-rotate" data-title="Swimming Time" data-icon="🏊" data-note="Sesi rekreasi kelas untuk melepas penat sekaligus mempererat kebersamaan di luar kelas."><div class="g-cell-fill"></div><div class="g-cell-overlay"></div><div class="g-icon" aria-hidden="true">🏊</div><div class="g-cell-label">Swimming Time</div></div>
   </div>
+</section>
+
+<!-- MOOD POLL -->
+<section class="mood-section section-pad">
+  <div class="section-label reveal">Jajak Cepat</div>
+  <h2 class="section-title reveal">Mood <em>Kelas</em> Hari Ini</h2>
+  <p style="margin-top:16px;max-width:520px;color:var(--muted);font-size:.95rem;line-height:1.7;">Lagi ngerasa gimana hari ini? Klik salah satu, kamu bisa vote sekali dan hasilnya tersimpan di perangkatmu.</p>
+  <div class="mood-grid reveal" id="moodGrid">
+    <button class="mood-btn" data-mood="semangat">
+      <span class="mood-emoji" aria-hidden="true">🔥</span>
+      <span class="mood-label">Semangat</span>
+      <div class="mood-bar-track"><div class="mood-bar-fill" id="bar-semangat"></div></div>
+      <div class="mood-pct" id="pct-semangat">0%</div>
+    </button>
+    <button class="mood-btn" data-mood="santai">
+      <span class="mood-emoji" aria-hidden="true">😌</span>
+      <span class="mood-label">Santai</span>
+      <div class="mood-bar-track"><div class="mood-bar-fill" id="bar-santai"></div></div>
+      <div class="mood-pct" id="pct-santai">0%</div>
+    </button>
+    <button class="mood-btn" data-mood="lelah">
+      <span class="mood-emoji" aria-hidden="true">😴</span>
+      <span class="mood-label">Lelah</span>
+      <div class="mood-bar-track"><div class="mood-bar-fill" id="bar-lelah"></div></div>
+      <div class="mood-pct" id="pct-lelah">0%</div>
+    </button>
+    <button class="mood-btn" data-mood="galau">
+      <span class="mood-emoji" aria-hidden="true">🤔</span>
+      <span class="mood-label">Mikir Tugas</span>
+      <div class="mood-bar-track"><div class="mood-bar-fill" id="bar-galau"></div></div>
+      <div class="mood-pct" id="pct-galau">0%</div>
+    </button>
+  </div>
+  <p class="mood-total" id="moodTotal">Belum ada yang memilih. Jadilah yang pertama!</p>
 </section>
  
 <!-- ANNOUNCEMENTS -->
 <section id="announce" class="section-pad">
   <div class="section-label reveal">Pengumuman</div>
-  <div class="section-title reveal">Info <em>Terbaru</em></div>
+  <h2 class="section-title reveal">Info <em>Terbaru</em></h2>
   <div class="announce-grid" id="announceGrid"></div>
 </section>
  
@@ -850,33 +1375,241 @@
   </div>
 </footer>
  
+<!-- MEMBER MODAL -->
+<div class="modal-overlay" id="memberModal">
+  <div class="modal-box">
+    <button class="modal-close" id="memberModalClose" aria-label="Tutup">✕</button>
+    <div class="modal-avatar" id="modalAvatar"></div>
+    <div class="modal-name" id="modalName"></div>
+    <div class="modal-role" id="modalRole"></div>
+    <p class="modal-quote" id="modalQuote"></p>
+    <div class="modal-num" id="modalNum"></div>
+  </div>
+</div>
+
+<!-- GALLERY LIGHTBOX -->
+<div class="modal-overlay" id="galleryModal">
+  <div class="lightbox-box">
+    <button class="lightbox-close" id="galleryModalClose" aria-label="Tutup">✕</button>
+    <div class="lightbox-icon" id="lightboxIcon" aria-hidden="true"></div>
+    <div class="lightbox-title" id="lightboxTitle"></div>
+    <p class="lightbox-note" id="lightboxNote"></p>
+  </div>
+</div>
+
 <script>
-/* ── Cursor ── */
+/* ── Cursor (only for devices with a fine pointer + no reduced-motion preference) ── */
 const cursor = document.getElementById('cursor');
-document.addEventListener('mousemove', e => {
-  cursor.style.left = e.clientX + 'px';
-  cursor.style.top  = e.clientY + 'px';
-});
-document.querySelectorAll('a,button,.member-card,.value-item,.g-cell,.sched-row').forEach(el => {
-  el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
-  el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
-});
+const supportsCustomCursor = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (supportsCustomCursor) {
+  document.body.classList.add('custom-cursor-active');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+  });
+  document.querySelectorAll('a,button,.member-card,.value-item,.g-cell,.sched-row,.chip,.mood-btn,.like-btn,.comment-toggle-btn').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+  });
+}
  
-/* ── Navbar scroll ── */
+/* ── Navbar scroll + progress bar + back-to-top ── */
 const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
+const progressBar = document.getElementById('progressBar');
+const backToTop = document.getElementById('backToTop');
+function updateNavbarOnScroll() {
   navbar.classList.toggle('scrolled', window.scrollY > 60);
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  progressBar.style.width = scrolled + '%';
+  backToTop.classList.toggle('show', window.scrollY > 500);
+}
+backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+updateNavbarOnScroll();
+
+/* ── Dark mode toggle (dengan transisi halus) ── */
+const themeToggle = document.getElementById('themeToggle');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function setThemeIcon() {
+  themeToggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+  themeToggle.setAttribute('aria-pressed', document.body.classList.contains('dark') ? 'true' : 'false');
+}
+
+/* Restore saved theme preference */
+if (localStorage.getItem('efourencea-theme') === 'dark') {
+  document.body.classList.add('dark');
+}
+setThemeIcon();
+
+themeToggle.addEventListener('click', (e) => {
+  const applyTheme = () => {
+    document.documentElement.classList.add('theme-transition');
+    document.body.classList.toggle('dark');
+    localStorage.setItem('efourencea-theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    setThemeIcon();
+    setTimeout(() => document.documentElement.classList.remove('theme-transition'), 500);
+  };
+
+  // Efek muter kecil di ikon tombol
+  themeToggle.classList.remove('spin');
+  void themeToggle.offsetWidth; // reset animasi
+  themeToggle.classList.add('spin');
+
+  // Browser modern: animasi lingkaran membesar dari posisi tombol
+  if (document.startViewTransition && !prefersReducedMotion) {
+    const rect = themeToggle.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = document.startViewTransition(applyTheme);
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 550,
+          easing: 'ease-in-out',
+          pseudoElement: '::view-transition-new(root)',
+        }
+      );
+    });
+  } else {
+    // Fallback: transisi warna halus via CSS (transition sudah didefinisikan di :root/body)
+    applyTheme();
+  }
+});
+
+/* ── Count-up stats ── */
+const countUpEls = document.querySelectorAll('.count-up');
+const countObs = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = +el.dataset.target;
+    const duration = 1200;
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      el.textContent = Math.floor(progress * target);
+      if (progress < 1) requestAnimationFrame(tick);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(tick);
+    obs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+countUpEls.forEach(el => countObs.observe(el));
+
+/* ── Confetti burst ── */
+const confettiColors = ['#c9a84c', '#e8c96a', '#b84a2f', '#4a6741', '#f5f0e8'];
+document.getElementById('confettiBtn').addEventListener('click', () => {
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    const size = 6 + Math.random() * 6;
+    piece.style.width = size + 'px';
+    piece.style.height = size * 0.6 + 'px';
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+    piece.style.animationDuration = (2 + Math.random() * 1.5) + 's';
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 3600);
+  }
+});
+
+/* ── Gallery lightbox ── */
+const galleryModal = document.getElementById('galleryModal');
+document.getElementById('galleryGrid').addEventListener('click', e => {
+  const cell = e.target.closest('.g-cell');
+  if (!cell) return;
+  document.getElementById('lightboxIcon').textContent = cell.dataset.icon;
+  document.getElementById('lightboxTitle').textContent = cell.dataset.title;
+  document.getElementById('lightboxNote').textContent = cell.dataset.note;
+  galleryModal.classList.add('open');
+});
+document.getElementById('galleryModalClose').addEventListener('click', () => galleryModal.classList.remove('open'));
+galleryModal.addEventListener('click', e => { if (e.target === galleryModal) galleryModal.classList.remove('open'); });
+
+/* ── Mood poll (in-memory) ── */
+const defaultMoodCounts = { semangat: 0, santai: 0, lelah: 0, galau: 0 };
+let moodCounts = defaultMoodCounts;
+let moodVoted = false;
+let moodChoice = null;
+try {
+  const savedMood = JSON.parse(localStorage.getItem('efourencea-mood') || 'null');
+  if (savedMood && typeof savedMood.counts === 'object') {
+    moodCounts = Object.assign({}, defaultMoodCounts, savedMood.counts);
+    moodVoted = !!savedMood.voted;
+    moodChoice = savedMood.choice || null;
+  }
+} catch (e) { /* corrupt data, ignore and start fresh */ }
+
+function saveMood() {
+  try {
+    localStorage.setItem('efourencea-mood', JSON.stringify({ counts: moodCounts, voted: moodVoted, choice: moodChoice }));
+  } catch (e) { /* storage unavailable (private mode, quota, etc.) — poll still works this session */ }
+}
+
+function renderMoodPoll() {
+  const total = Object.values(moodCounts).reduce((a, b) => a + b, 0);
+  Object.keys(moodCounts).forEach(key => {
+    const pct = total ? Math.round((moodCounts[key] / total) * 100) : 0;
+    document.getElementById('bar-' + key).style.width = pct + '%';
+    document.getElementById('pct-' + key).textContent = pct + '% (' + moodCounts[key] + ')';
+  });
+  document.getElementById('moodTotal').textContent = total
+    ? `${total} orang sudah memilih mood hari ini.`
+    : 'Belum ada yang memilih. Jadilah yang pertama!';
+  document.querySelectorAll('.mood-btn').forEach(btn => {
+    const picked = moodVoted && btn.dataset.mood === moodChoice;
+    btn.classList.toggle('picked', picked);
+    if (moodVoted) {
+      btn.disabled = true;
+      btn.setAttribute('aria-disabled', 'true');
+    }
+  });
+}
+document.getElementById('moodGrid').addEventListener('click', e => {
+  const btn = e.target.closest('.mood-btn');
+  if (!btn) return;
+  if (moodVoted) return;
+  moodCounts[btn.dataset.mood]++;
+  moodVoted = true;
+  moodChoice = btn.dataset.mood;
+  saveMood();
+  renderMoodPoll();
+});
+renderMoodPoll();
+
+/* ── Escape key closes modals ── */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    memberModal.classList.remove('open');
+    galleryModal.classList.remove('open');
+  }
 });
  
-/* ── Reveal on scroll ── */
+/* ── Reveal on scroll (semua varian) ── */
+const REVEAL_SELECTOR = '.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-rotate';
 const obs = new IntersectionObserver((entries) => {
   entries.forEach((e, i) => {
     if (e.isIntersecting) {
       setTimeout(() => e.target.classList.add('visible'), i * 80);
+      obs.unobserve(e.target);
     }
   });
 }, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+document.querySelectorAll(REVEAL_SELECTOR).forEach(el => obs.observe(el));
  
 /* ── Members data ── */
 const members = [
@@ -921,10 +1654,25 @@ const members = [
 
 
  
+const quotes = [
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+];
+
+function isPengurus(role) {
+  const r = role.toLowerCase();
+  return r !== 'anggota';
+}
+
 const grid = document.getElementById('membersGrid');
 members.forEach((m, i) => {
+  const category = isPengurus(m.role) ? 'pengurus' : 'anggota';
   grid.innerHTML += `
-  <div class="member-card reveal">
+  <div class="member-card reveal" data-name="${m.name.toLowerCase()}" data-category="${category}" data-idx="${i}">
     <div class="member-avatar" style="background:linear-gradient(135deg,${m.dot} 0%,${adjustColor(m.dot)} 100%)">
       ${m.init}
       <div class="member-role-dot" style="background:${m.dot}"></div>
@@ -935,6 +1683,54 @@ members.forEach((m, i) => {
     <div class="member-num">${String(i+1).padStart(2,'0')}</div>
   </div>`;
 });
+
+function updateMemberCount() {
+  const visible = document.querySelectorAll('.member-card:not(.hidden)').length;
+  document.getElementById('memberCount').textContent = `Menampilkan ${visible} dari ${members.length} anggota`;
+  document.getElementById('noResults').classList.toggle('show', visible === 0);
+}
+updateMemberCount();
+
+/* ── Member search + filter ── */
+let activeRoleFilter = 'semua';
+function applyMemberFilters() {
+  const q = document.getElementById('memberSearch').value.trim().toLowerCase();
+  document.querySelectorAll('.member-card').forEach(card => {
+    const matchesName = card.dataset.name.includes(q);
+    const matchesRole = activeRoleFilter === 'semua' || card.dataset.category === activeRoleFilter;
+    card.classList.toggle('hidden', !(matchesName && matchesRole));
+  });
+  updateMemberCount();
+}
+document.getElementById('memberSearch').addEventListener('input', applyMemberFilters);
+document.getElementById('memberChips').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  activeRoleFilter = chip.dataset.role;
+  applyMemberFilters();
+});
+
+/* ── Member modal ── */
+const memberModal = document.getElementById('memberModal');
+function openMemberModal(idx) {
+  const m = members[idx];
+  document.getElementById('modalAvatar').style.background = `linear-gradient(135deg,${m.dot} 0%,${adjustColor(m.dot)} 100%)`;
+  document.getElementById('modalAvatar').textContent = m.init;
+  document.getElementById('modalName').textContent = m.name;
+  document.getElementById('modalRole').textContent = m.role;
+  document.getElementById('modalQuote').textContent = `"${quotes[idx % quotes.length]}"`;
+  document.getElementById('modalNum').textContent = `Anggota No. ${String(idx+1).padStart(2,'0')} — Efourencea`;
+  memberModal.classList.add('open');
+}
+document.getElementById('membersGrid').addEventListener('click', e => {
+  const card = e.target.closest('.member-card');
+  if (!card) return;
+  openMemberModal(+card.dataset.idx);
+});
+document.getElementById('memberModalClose').addEventListener('click', () => memberModal.classList.remove('open'));
+memberModal.addEventListener('click', e => { if (e.target === memberModal) memberModal.classList.remove('open'); });
 function adjustColor(hex) {
   // darken slightly for gradient
   try {
@@ -947,52 +1743,53 @@ function adjustColor(hex) {
 /* ── Schedule data ── */
 const scheduleData = {
   senin: [
-    { time:'08.00', subj:'Fisika', teacher:'Ibu MDK', badge:'core' },
-    { time:'10.15', subj:'Istirahat', teacher:'—', badge:'extra' },
-    { time:'10.30', subj:'Bahasa Indonesia', teacher:'Ibu WR', badge:'core' },
-    { time:'11.15', subj:'PPKN', teacher:'Bapak KH', badge:'core' },
-    { time:'12.45', subj:'Istirahat', teacher:'—', badge:'extra' },
-    { time:'13.45', subj:'PPKN', teacher:'Bapak KH', badge:'core' },
-    { time:'14.30', subj:'Matematika Umum', teacher:'Ibu KS', badge:'core' },
+    { time:'08.00', subj:'Matematika Wajib', teacher:'Ibu NTS', badge:'core' },
+    { time:'09.30', subj:'Fisika', teacher:'Ibu MDK', badge:'core' },
+    { time:'10.15', subj:'Istirahat', teacher:'', badge:'extra' },
+    { time:'11.15', subj:'Fisika', teacher:'Ibu MDK', badge:'core' },
+    { time:'11.15', subj:'Prakarya', teacher:'Bapak JWS', badge:'core' },
+    { time:'12.45', subj:'Istirahat', teacher:'', badge:'extra' },
+    { time:'13.45', subj:'Prakarya', teacher:'Bapak JWS', badge:'core' },
+    { time:'14.30', subj:'Sejarah', teacher:'Ibu TMI', badge:'core' },
 
   ],
   selasa: [
     { time:'07.30', subj:'Agama', teacher:'Menyesuaikan', badge:'lab' },
-    { time:'09.45', subj:'Kimia', teacher:'Ibu MP', badge:'core' },
-    { time:'10.30', subj:'Istirahat', teacher:'—', badge:'extra' },
-    { time:'10.45', subj:'Kimia', teacher:'Ibu MP', badge:'core' },
-    { time:'11.30', subj:'Matematika Lanjut', teacher:'Ibu GH', badge:'core' },
-    { time:'13.00', subj:'Istirahat', teacher:'—', badge:'extra' },
-    { time:'14.00', subj:'Biologi', teacher:'Ibu DM', badge:'core' },
+    { time:'09.45', subj:'Matematika Lanjut', teacher:'Ibu RJ', badge:'core' },
+    { time:'10.30', subj:'Istirahat', teacher:'', badge:'extra' },
+    { time:'10.45', subj:'Matematika Lanjut', teacher:'Ibu RJ', badge:'core' },
+    { time:'11.30', subj:'Kimia', teacher:'Ibu MP', badge:'core' },
+    { time:'13.00', subj:'Istirahat', teacher:'', badge:'extra' },
+    { time:'14.00', subj:'Kimia', teacher:'Ibu AP', badge:'core' },
+    { time:'14.40', subj:'Seni Budaya', teacher:'Bapak ADM', badge:'core' },
   
   ],
   rabu: [
     { time:'07.30', subj:'Fisika', teacher:'Ibu MDK', badge:'core' },
-    { time:'09.00', subj:'Matematika Umum', teacher:'Ibu KS', badge:'core' },
-    { time:'10.30', subj:'Istirahat', teacher:'—', badge:'extra' },
-    { time:'10.45', subj:'Biologi', teacher:'Ibu DM', badge:'core' },
-    { time:'12.15', subj:'Prakarya & KWU', teacher:'Bapak FN', badge:'core' },
-    { time:'13.00', subj:'Istirahat', teacher:'—', badge:'extra' },
-    { time:'14.00', subj:'Prakarya & KWU', teacher:'Bapak FN', badge:'core' },
-    { time:'14.40', subj:'Bahasa Indonesia', teacher:'Ibu WR', badge:'core' },
+    { time:'09.00', subj:'Matematika Lanjuta', teacher:'Ibu RJ', badge:'core' },
+    { time:'10.30', subj:'Istirahat', teacher:'', badge:'extra' },
+    { time:'10.45', subj:'Matematika Lanjut', teacher:'Ibu RJ', badge:'core' },
+    { time:'11.30', subj:'Kimia', teacher:'Ibu AP', badge:'core' },
+    { time:'13.00', subj:'Istirahat', teacher:'', badge:'extra' },
+    { time:'14.00', subj:'Bahasa Inggris', teacher:'Ibu MAH', badge:'core' },
 
   ],
   kamis: [
     { time:'08.00', subj:'PJOK', teacher:'Ibu Netty', badge:'lab' },
-    { time:'10.00', subj:'Sejarah', teacher:'Ibu Mediana', badge:'core' },
-    { time:'10.40', subj:'Istirahat', teacher:'—', badge:'extra' },
-    { time:'11.00', subj:'Sejarah', teacher:'Ibu Mediana', badge:'core' },
-    { time:'11.40', subj:'Kimia', teacher:'Ibu MP', badge:'core' },
-    { time:'13.00', subj:'Istirahat', teacher:'—', badge:'extra' },
-    { time:'14.00', subj:'Kimia', teacher:'Ibu MP', badge:'core' },
-    { time:'14.40', subj:'Seni Budaya', teacher:'Bapak Andi', badge:'core' },
+    { time:'09.45', subj:'Biologi', teacher:'Ibu DM', badge:'core' },
+    { time:'10.30', subj:'Istirahat', teacher:'', badge:'extra' },
+    { time:'11.45', subj:'Biologi', teacher:'Ibu DM', badge:'core' },
+    { time:'11.30', subj:'Bahasa Indonesia', teacher:'Ibu WR', badge:'core' },
+    { time:'13.00', subj:'Istirahat', teacher:'', badge:'extra' },
+    { time:'14.00', subj:'Bahasa Indonesia', teacher:'Ibu WR', badge:'core' },
+    { time:'14.40', subj:'Matematika Umum', teacher:'Ibu NTS', badge:'core' },
   ],
   jumat: [
-    { time:'07.30', subj:'Matematika Lanjut', teacher:'Ibu GH', badge:'core' },
-    { time:'08.15', subj:'Matematika Lanjut', teacher:'Ibu GH', badge:'core' },
-    { time:'09.45', subj:'Istirahat', teacher:'—', badge:'extra' },
-    { time:'10.00', subj:'Bahasa Inggris', teacher:'Ibu Mahdalena', badge:'core' },
-    { time:'10.40', subj:'Bahasa Inggris', teacher:'Ibu Mahdalena', badge:'core' },
+    { time:'08.15', subj:'Biologi', teacher:'Ibu DM', badge:'core' },
+    { time:'09.35', subj:'PKKN', teacher:'Bapak KH', badge:'core' },
+    { time:'10.15', subj:'Istirahat', teacher:'', badge:'extra' },
+    { time:'10.30', subj:'PPKN', teacher:'Bapak KH', badge:'core' },
+    { time:'11.00', subj:'Bahasa Indonesia', teacher:'Ibu WR', badge:'core' },
 
   ],
 };
@@ -1025,7 +1822,7 @@ document.getElementById('scheduleTabs').addEventListener('click', e => {
 const announcements = [
   {
     date: '03 Juni 2026', title: 'Persiapan Ujian Akhir Semester Genap',
-    body: 'Ujian Akhir Semester Genap akan dilaksanakan mulai tanggal 3 Juni 2026. Semua siswa kelas XI-4 diharapkan belajar ya teman teman biar tidak mencontek nanti pas ujian ya kan lek.',
+    body: 'Ujian Akhir Semester Genap akan dilaksanakan mulai tanggal 3 Juni 2026. Semua siswa kelas XII-4 diharapkan belajar ya teman teman biar tidak mencontek nanti pas ujian ya kan lek.',
     author: 'Admin', tag: 'akademik', pinned: true
   },
   {
@@ -1040,8 +1837,32 @@ const announcements = [
   },
 ];
  
+/* ── Restore saved likes/comments (per-browser persistence) ── */
+function loadAnnouncementState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('efourencea-announcements') || '{}');
+    announcements.forEach((a, i) => {
+      const s = saved[i];
+      if (!s) return;
+      if (typeof s.likes === 'number') a.likes = s.likes;
+      if (s.likedByMe) a.likedByMe = true;
+      if (Array.isArray(s.comments)) a.comments = s.comments;
+    });
+  } catch (e) { /* ignore corrupt/missing data */ }
+}
+function saveAnnouncementState() {
+  try {
+    const data = {};
+    announcements.forEach((a, i) => {
+      data[i] = { likes: a.likes || 0, likedByMe: !!a.likedByMe, comments: a.comments || [] };
+    });
+    localStorage.setItem('efourencea-announcements', JSON.stringify(data));
+  } catch (e) { /* storage unavailable — comments still work this session */ }
+}
+loadAnnouncementState();
+
 const aGrid = document.getElementById('announceGrid');
-announcements.forEach(a => {
+announcements.forEach((a, i) => {
   aGrid.innerHTML += `
   <div class="announce-card ${a.pinned ? 'pinned' : ''} reveal">
     <div class="announce-date">${a.date}</div>
@@ -1051,23 +1872,254 @@ announcements.forEach(a => {
       <span class="announce-author">Oleh: ${a.author}</span>
       <span class="announce-tag tag-${a.tag}">${a.tag}</span>
     </div>
+    <div style="display:flex; gap:10px; margin-top:14px;">
+      <button class="like-btn${a.likedByMe ? ' liked' : ''}" data-idx="${i}" aria-pressed="${a.likedByMe ? 'true' : 'false'}">
+        <span class="like-heart" aria-hidden="true">${a.likedByMe ? '❤️' : '🤍'}</span> <span class="like-count">Suka (${a.likes || 0})</span>
+      </button>
+      <button class="comment-toggle-btn" data-idx="${i}" aria-expanded="false" aria-controls="commentPanel-${i}">
+        <span aria-hidden="true">💬</span> <span class="comment-toggle-count">Komentar (${(a.comments || []).length})</span>
+      </button>
+    </div>
+    <div class="comment-panel" id="commentPanel-${i}">
+      <div class="comment-list" id="commentList-${i}"></div>
+      <form class="comment-form" data-idx="${i}">
+        <input type="text" class="comment-name-input" placeholder="Nama kamu" maxlength="40" required />
+        <textarea class="comment-text-input" placeholder="Tulis komentar..." rows="2" maxlength="300" required></textarea>
+        <button type="submit" class="comment-submit">Kirim</button>
+      </form>
+    </div>
   </div>`;
 });
+
+/* ── Like buttons (persisted per-browser via localStorage) ── */
+document.getElementById('announceGrid').addEventListener('click', e => {
+  const btn = e.target.closest('.like-btn');
+  if (!btn) return;
+  const idx = +btn.dataset.idx;
+  const isLiked = btn.classList.toggle('liked');
+  btn.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
+  announcements[idx].likedByMe = isLiked;
+  announcements[idx].likes = (announcements[idx].likes || 0) + (isLiked ? 1 : -1);
+  btn.querySelector('.like-heart').textContent = isLiked ? '❤️' : '🤍';
+  btn.querySelector('.like-count').textContent = `Suka (${announcements[idx].likes})`;
+  saveAnnouncementState();
+});
  
+/* ── Comments ── */
+function escapeHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+function renderComments(idx) {
+  const list = document.getElementById(`commentList-${idx}`);
+  if (!list) return;
+  const comments = announcements[idx].comments || [];
+  if (!comments.length) {
+    list.innerHTML = `<div class="comment-empty">Belum ada komentar. Jadilah yang pertama menulis!</div>`;
+    return;
+  }
+  list.innerHTML = comments.map(c => `
+    <div class="comment-item">
+      <span class="comment-item-name">${escapeHtml(c.name)}</span><span class="comment-item-text">${escapeHtml(c.text)}</span>
+      <span class="comment-item-time">${c.time}</span>
+    </div>`).join('');
+  list.scrollTop = list.scrollHeight;
+}
+document.getElementById('announceGrid').addEventListener('click', e => {
+  const btn = e.target.closest('.comment-toggle-btn');
+  if (!btn) return;
+  const idx = +btn.dataset.idx;
+  const panel = document.getElementById(`commentPanel-${idx}`);
+  const isOpen = panel.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  if (isOpen) renderComments(idx);
+});
+document.getElementById('announceGrid').addEventListener('submit', e => {
+  const form = e.target.closest('.comment-form');
+  if (!form) return;
+  e.preventDefault();
+  const idx = +form.dataset.idx;
+  const nameInput = form.querySelector('.comment-name-input');
+  const textInput = form.querySelector('.comment-text-input');
+  const name = nameInput.value.trim();
+  const text = textInput.value.trim();
+  if (!name || !text) return;
+  if (!announcements[idx].comments) announcements[idx].comments = [];
+  const now = new Date();
+  const time = now.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' }) +
+               ' · ' + now.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
+  announcements[idx].comments.push({ name, text, time });
+  saveAnnouncementState();
+  renderComments(idx);
+  const countEl = document.querySelector(`.comment-toggle-btn[data-idx="${idx}"] .comment-toggle-count`);
+  if (countEl) countEl.textContent = `Komentar (${announcements[idx].comments.length})`;
+  nameInput.value = '';
+  textInput.value = '';
+  nameInput.focus();
+});
+
 /* ── Re-observe new elements ── */
 setTimeout(() => {
-  document.querySelectorAll('.reveal:not(.visible)').forEach(el => obs.observe(el));
+  document.querySelectorAll(REVEAL_SELECTOR + ':not(.visible)').forEach(el => obs.observe(el));
 }, 100);
  
 /* ── Hamburger (mobile) ── */
-document.getElementById('ham').addEventListener('click', () => {
-  const links = document.querySelector('.nav-links');
-  if (links.style.display === 'flex') {
-    links.style.display = '';
-  } else {
-    links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:70px;left:0;right:0;background:var(--cream);padding:24px 28px;gap:20px;border-bottom:1px solid var(--border);z-index:99;';
+const hamBtn = document.getElementById('ham');
+const navLinksEl = document.querySelector('.nav-links');
+hamBtn.addEventListener('click', () => {
+  const isOpen = navLinksEl.classList.toggle('mobile-open');
+  hamBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+});
+/* Close mobile menu when a nav link is tapped */
+navLinksEl.addEventListener('click', e => {
+  if (e.target.tagName === 'A') {
+    navLinksEl.classList.remove('mobile-open');
+    hamBtn.setAttribute('aria-expanded', 'false');
   }
 });
+
+/* ── Preloader ── */
+window.addEventListener('load', () => {
+  const pre = document.getElementById('preloader');
+  setTimeout(() => pre.classList.add('done'), 500);
+  setTimeout(() => pre.remove(), 1200);
+});
+/* Fallback: jangan biarkan preloader nyangkut kalau load event lambat */
+setTimeout(() => {
+  const pre = document.getElementById('preloader');
+  if (pre) { pre.classList.add('done'); setTimeout(() => pre.remove(), 700); }
+}, 3500);
+
+/* ── Floating background particles ── */
+if (!prefersReducedMotion) {
+  const particlesWrap = document.getElementById('particles');
+  const particleCount = window.innerWidth < 700 ? 14 : 26;
+  for (let i = 0; i < particleCount; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = 2 + Math.random() * 4;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+    p.style.animationDuration = (14 + Math.random() * 16) + 's';
+    p.style.animationDelay = (Math.random() * -20) + 's';
+    particlesWrap.appendChild(p);
+  }
+}
+
+/* ── Section dot navigation: highlight + smooth scroll ── */
+const dotLinks = document.querySelectorAll('.dot-nav a');
+const dotSections = Array.from(dotLinks).map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+function updateDotNav() {
+  let currentIdx = 0;
+  const scrollPos = window.scrollY + window.innerHeight * 0.4;
+  dotSections.forEach((sec, i) => {
+    if (sec.offsetTop <= scrollPos) currentIdx = i;
+  });
+  dotLinks.forEach((a, i) => a.classList.toggle('active', i === currentIdx));
+}
+updateDotNav();
+
+/* ── Active nav link tracking ── */
+const navAnchorLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+const navSections = Array.from(navAnchorLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function updateActiveNavLink() {
+  let currentIdx = -1;
+  const scrollPos = window.scrollY + window.innerHeight * 0.35;
+  navSections.forEach((sec, i) => { if (sec.offsetTop <= scrollPos) currentIdx = i; });
+  navAnchorLinks.forEach((a, i) => a.classList.toggle('active', i === currentIdx));
+}
+updateActiveNavLink();
+
+/* ── Satu scroll listener gabungan (throttled via requestAnimationFrame) untuk mencegah lag ── */
+let scrollTicking = false;
+function onScrollFrame() {
+  updateNavbarOnScroll();
+  updateDotNav();
+  updateActiveNavLink();
+  scrollTicking = false;
+}
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) {
+    requestAnimationFrame(onScrollFrame);
+    scrollTicking = true;
+  }
+}, { passive: true });
+
+/* ── Hero mouse parallax ── */
+const heroVisual = document.getElementById('heroVisual');
+const heroBig4 = document.getElementById('heroBig4');
+const floatingCardsEl = document.getElementById('floatingCards');
+if (heroVisual && !prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  heroVisual.addEventListener('mousemove', e => {
+    const rect = heroVisual.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    heroBig4.style.transform = `translate(${x * 24}px, ${y * 24}px)`;
+    floatingCardsEl.style.transform = `translate(${x * -14}px, ${y * -14}px)`;
+  });
+  heroVisual.addEventListener('mouseleave', () => {
+    heroBig4.style.transform = 'translate(0,0)';
+    floatingCardsEl.style.transform = 'translate(0,0)';
+  });
+}
+
+/* ── Scroll indicator button ── */
+const scrollIndicatorBtn = document.getElementById('scrollIndicator');
+if (scrollIndicatorBtn) {
+  scrollIndicatorBtn.addEventListener('click', () => {
+    document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+  });
+}
+
+/* ── 3D tilt effect for cards ── */
+function attachTilt(selector, maxTilt) {
+  if (prefersReducedMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll(selector).forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      el.style.transform = `perspective(700px) rotateX(${-y * maxTilt}deg) rotateY(${x * maxTilt}deg) translateY(-4px)`;
+    });
+    el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+  });
+}
+attachTilt('.member-card', 8);
+attachTilt('.g-cell', 6);
+/* re-run tilt binding after members render dynamically */
+setTimeout(() => attachTilt('.member-card', 8), 300);
+
+/* ── Ripple effect on buttons ── */
+document.addEventListener('click', e => {
+  const el = e.target.closest('.ripple-el');
+  if (!el) return;
+  const rect = el.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height) * 1.6;
+  const dot = document.createElement('span');
+  dot.className = 'ripple-dot';
+  dot.style.width = dot.style.height = size + 'px';
+  dot.style.left = (e.clientX - rect.left - size / 2) + 'px';
+  dot.style.top = (e.clientY - rect.top - size / 2) + 'px';
+  el.appendChild(dot);
+  setTimeout(() => dot.remove(), 650);
+});
+
+/* ── Magnetic hover effect (btn-primary & nav-cta) ── */
+if (!prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.btn-primary, .nav-cta').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x * 0.18}px, ${y * 0.35}px)`;
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+  });
+}
 </script>
 </body>
 </html>
